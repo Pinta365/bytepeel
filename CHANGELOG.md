@@ -4,7 +4,7 @@ All notable changes are listed here. The project follows
 [Semantic Versioning](https://semver.org/); the public contract is the JSON
 schema, paths and error codes in [docs/DESIGN.md](docs/DESIGN.md).
 
-## Unreleased
+## 0.1.4 (2026-12-05)
 
 - MCP: `peel` with `format: raw` returns `{"encoding":"text","data":..}` when
   the payload is printable UTF-8, and `{"encoding":"hex","data":..}`
@@ -18,6 +18,9 @@ schema, paths and error codes in [docs/DESIGN.md](docs/DESIGN.md).
   JSON had no path to its full content.
 - JS/WASM: `getRaw(input)` with no path (or `""`) returns the innermost
   layer's whole bytes, like `--format raw` without `--get`.
+- Plugin: an Agent Plugins manifest (`plugins/bytepeel/plugin.json`) for
+  GitHub Copilot, and the MCP config moved from `.mcp.json` to `mcp.json`
+  (Claude Code's manifest points at it).
 
 ## 0.1.3 (2026-12-05)
 
