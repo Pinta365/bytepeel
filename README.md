@@ -159,7 +159,12 @@ Other clients take the same command in their JSON config:
 ```
 
 It's listed in the [MCP Registry](https://registry.modelcontextprotocol.io) as
-`io.github.Pinta365/bytepeel`.
+`io.github.Pinta365/bytepeel`, and on
+[Glama](https://glama.ai/mcp/servers/Pinta365/bytepeel), where you can browse
+its tools and quality score and try it in the
+[MCP Inspector](https://glama.ai/mcp/inspector) before installing.
+
+[![bytepeel MCP server](https://glama.ai/mcp/servers/Pinta365/bytepeel/badges/score.svg)](https://glama.ai/mcp/servers/Pinta365/bytepeel)
 
 It offers two tools:
 
