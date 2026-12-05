@@ -1,6 +1,6 @@
 ---
 name: bytepeel
-description: Decode or edit encoded and binary data with bytepeel instead of reading bytes by eye or writing a throwaway script. Use whenever you meet hex, base64 (incl. URL-safe), PEM certificates or keys, JWTs, xxd/hexdump output, gzip/zlib/zstd data, DER/ASN.1, CBOR, MessagePack or protobuf bytes, or any opaque blob in a log, header, cookie, config, test fixture or file, and when asked to change a field inside such data. Use it even for a few bytes and even when the format and field types are given: varints, zigzag, little-endian integers and floats read by eye are often wrong.
+description: "Decode or edit encoded and binary data with bytepeel instead of reading bytes by eye or writing a throwaway script. Use whenever you meet hex, base64 (incl. URL-safe), PEM certificates or keys, JWTs, xxd/hexdump output, gzip/zlib/zstd data, DER/ASN.1, CBOR, MessagePack or protobuf bytes, or any opaque blob in a log, header, cookie, config, test fixture or file, and when asked to change a field inside such data. Use it even for a few bytes and even when the format and field types are given: varints, zigzag, little-endian integers and floats read by eye are often wrong."
 ---
 
 # bytepeel
