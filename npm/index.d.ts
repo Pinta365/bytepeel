@@ -30,7 +30,8 @@ export interface Bytepeel {
   peel(input: string | Uint8Array | ArrayBuffer | ArrayBufferView, opts?: Options): Node;
   tree(input: string | Uint8Array | ArrayBuffer | ArrayBufferView, opts?: Options): string;
   get(input: string | Uint8Array | ArrayBuffer | ArrayBufferView, path: string, opts?: Options): Record<string, unknown>;
-  getRaw(input: string | Uint8Array | ArrayBuffer | ArrayBufferView, path: string, opts?: Options): Uint8Array;
+  /** The payload at `path`; with no path (or ""), the innermost layer's whole bytes. */
+  getRaw(input: string | Uint8Array | ArrayBuffer | ArrayBufferView, path?: string, opts?: Options): Uint8Array;
   edit(input: string | Uint8Array | ArrayBuffer | ArrayBufferView, edits: Edit[], opts?: Options): Uint8Array;
 }
 

@@ -41,6 +41,12 @@ test("get and getRaw dispatch by codec", () => {
   // One path across formats: protobuf inside a CBOR byte string.
   assert.equal(bp.get("a1 61 70 45 0a 03 66 6f 6f", "p.1").alts[0].value, "foo");
   assert.equal(new TextDecoder().decode(bp.getRaw(jwt, "payload.sub")), "a\nb");
+  // No path: the innermost layer's whole bytes, past the text preview.
+  const text = "y".repeat(2000);
+  const b64 = btoa(text);
+  assert.equal(new TextDecoder().decode(bp.getRaw(b64)), text);
+  assert.equal(new TextDecoder().decode(bp.getRaw(b64, "")), text);
+  assert.deepEqual([...bp.getRaw("1a03089601", undefined, { in: "hex" })], [0x1a, 0x03, 0x08, 0x96, 0x01]);
 });
 
 test("errors carry stable codes", () => {

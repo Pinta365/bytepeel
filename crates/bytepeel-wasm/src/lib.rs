@@ -106,6 +106,10 @@ pub fn call(op: u32, input: &[u8], arg: &[u8], opts: &[u8]) -> Result<Vec<u8>, D
             let node = core::peel(input, &opts)?;
             let path = text(arg, "path")?;
             let raw = op == OP_GET_RAW;
+            if raw && path.is_empty() {
+                // No path: the innermost layer's whole bytes.
+                return Ok(core::innermost(&node, input).to_vec());
+            }
             let p = core::get(&node, &path)?;
             if raw {
                 p.payload()
@@ -227,6 +231,11 @@ mod tests {
         assert_eq!(ok(OP_GET_RAW, jwt, "payload.sub", ""), b"a\nb");
         let j = String::from_utf8(ok(OP_GET, jwt, "header.alg", "")).unwrap();
         assert!(j.contains(r#""value":"HS256""#), "{j}");
+        // No path: the innermost layer's whole bytes.
+        assert_eq!(
+            ok(OP_GET_RAW, b"1a03089601", "", ""),
+            vec![0x1a, 0x03, 0x08, 0x96, 0x01]
+        );
     }
 
     #[test]

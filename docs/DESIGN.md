@@ -500,7 +500,8 @@ CLI). Unknown arguments are `USAGE`. A malformed message is a JSON-RPC error:
 | `bp_call(op, in, in_len, arg, arg_len, opts, opts_len) -> ptr` | run one operation |
 
 `op`: 0 peel (JSON), 1 tree, 2 get (JSON), 3 get raw payload, 4 edit. `arg`
-is the path (get) or the edits as NUL-separated `kind, path, value` triples
+is the path (get; for op 3 an empty path selects the innermost layer's whole
+bytes, as `--format raw` without `--get` does) or the edits as NUL-separated `kind, path, value` triples
 (`set`/`add`/`del`, values in the CLI syntax). `opts` is `key=value` lines
 (`in`, `as`, `depth`, `alts`, `max_items`). The result is `[status u8][len u32 LE][len
 bytes]`: status 0 is the output, 1 is `{"error":{...}}` JSON; free it with

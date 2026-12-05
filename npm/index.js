@@ -137,9 +137,13 @@ function wrap(instance) {
     get(input, path, opts) {
       return JSON.parse(dec.decode(call(OP_GET, input, String(path), optsString(opts))));
     },
-    /** The payload bytes at `path` (`--get PATH --format raw`). */
+    /**
+     * The payload bytes at `path` (`--get PATH --format raw`). With no path
+     * (`undefined`, `null` or `""`), the innermost layer's whole bytes
+     * (`--format raw`): base64 -> gzip -> text gives the full text.
+     */
     getRaw(input, path, opts) {
-      return call(OP_GET_RAW, input, String(path), optsString(opts));
+      return call(OP_GET_RAW, input, path == null ? "" : String(path), optsString(opts));
     },
     /**
      * Apply edits in order and return the re-encoded data, in the input's

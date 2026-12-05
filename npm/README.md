@@ -41,6 +41,7 @@ bp.peel("ChRTR1ZzYkc4c0lIZHZjbXhrSVNFPRAq");   // the decoded tree (object)
 bp.tree("1a03089601");                          // the text outline
 bp.get(pem, "0.0.5.2.0.1").value;               // "ISRG Root X2"
 bp.getRaw("1a03089601", "3.1");                 // Uint8Array [0x96, 0x01]
+bp.getRaw(gzippedBase64);                       // all of the decoded text's bytes
 
 // Edits return the data in its original outer format (hex stays hex, PEM
 // stays PEM, ...), with every other byte preserved. Each edit is verified.
