@@ -9,6 +9,7 @@ edition = "2024"
 license = "MIT"
 authors = ["Pinta365"]
 repository = "https://github.com/pinta365/bytepeel"
+homepage = "https://bytepeel.pinta.land/"
 rust-version = "1.87"
 
 [profile.release]

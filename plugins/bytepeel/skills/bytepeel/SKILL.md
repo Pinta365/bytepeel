@@ -119,5 +119,5 @@ Errors are JSON, `{"error":{"code","message","offset"}}`, on stderr (CLI exit
 - `REENCODE_VERIFY_FAILED`: the edit would change how the data is
   auto-detected. Pin it with `--in` / `--as` and retry.
 
-The full JSON schema, heuristics and every error code are in
-https://github.com/Pinta365/bytepeel/blob/main/docs/DESIGN.md.
+The full JSON schema, heuristics and every error code are in the reference,
+https://bytepeel.pinta.land/reference/ (also as one text file: https://bytepeel.pinta.land/llms-full.txt).

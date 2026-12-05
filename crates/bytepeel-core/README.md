@@ -41,8 +41,8 @@ assert_eq!(out, b"1a 04 08 e0 a7 12");
 
 Both are off by default and pure Rust. The crate has no `unsafe` code.
 
-The JSON schema, paths, heuristics and error codes are specified in
-[DESIGN.md](https://github.com/pinta365/bytepeel/blob/main/docs/DESIGN.md).
+Documentation: <https://bytepeel.pinta.land/>. The JSON schema, paths, heuristics and error
+codes are specified in the [reference](https://bytepeel.pinta.land/reference/).
 
 ## License
 

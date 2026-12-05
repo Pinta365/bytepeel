@@ -1,6 +1,6 @@
 // @ts-self-types="./index.d.ts"
 // bytepeel for JavaScript: a thin wrapper over bytepeel.wasm (Node, Deno,
-// Bun, browsers). See README.md. The JSON schema is docs/DESIGN.md.
+// Bun, browsers). See README.md. The JSON schema: https://bytepeel.pinta.land/reference/json-schema/
 
 const OP_PEEL = 0;
 const OP_TREE = 1;
@@ -125,7 +125,7 @@ function wrap(instance) {
   }
 
   return {
-    /** Decode `input` into the node tree (DESIGN.md schema). */
+    /** Decode `input` into the node tree (https://bytepeel.pinta.land/reference/json-schema/). */
     peel(input, opts) {
       return JSON.parse(dec.decode(call(OP_PEEL, input, "", optsString(opts))));
     },

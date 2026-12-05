@@ -2,7 +2,7 @@
 
 All notable changes are listed here. The project follows
 [Semantic Versioning](https://semver.org/); the public contract is the JSON
-schema, paths and error codes in [docs/DESIGN.md](docs/DESIGN.md).
+schema, paths and error codes in the [reference](https://bytepeel.pinta.land/reference/).
 
 ## 0.1.4 (2026-12-05)
 

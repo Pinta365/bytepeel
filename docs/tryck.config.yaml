@@ -1,0 +1,37 @@
+site:
+  title: "bytepeel"
+  description: "Peel layers of encoding off binary data: hex, base64, PEM, JWT, xxd dumps, gzip/zlib/zstd, DER/ASN.1, CBOR, MessagePack and schemaless protobuf, byte-exactly. A CLI, an MCP server and a library, built for AI agents."
+  baseUrl: "https://bytepeel.pinta.land/"
+  language: "en"
+
+build:
+  contentDir: "./content"
+  outputDir: "./dist"
+  staticDir: "./static"
+  lastUpdated: true
+
+defaults:
+  layout: "doc"
+  toc: true
+  tocDepth: [2, 3]
+
+theme:
+  colorScheme: auto
+  nav:
+    - title: crates.io
+      url: https://crates.io/crates/bytepeel
+    - title: npm
+      url: https://www.npmjs.com/package/bytepeel
+    - title: GitHub
+      url: https://github.com/Pinta365/bytepeel
+  editUrl: "https://github.com/Pinta365/bytepeel/edit/main/docs/content/"
+  footer: "MIT licensed · Built with [tryck](https://github.com/Pinta365/tryck) · [llms.txt](/llms.txt) for AI tools"
+
+plugins:
+  llmsTxt:
+    full: true
+    details: "These docs describe the latest release of bytepeel. Decode with `bytepeel FILE` (or stdin), `--format tree` for an outline, `--get PATH` for one item and `--format raw` for its bytes; edit with `bytepeel set PATH=VALUE`. As an MCP server (`npx -y bytepeel mcp`) it offers the tools `peel` and `set`. 64-bit integers are JSON strings; ambiguous protobuf fields list ranked `alts`."
+  syntaxHighlighting:
+    theme: "github"
+    darkTheme: "github-dark"
+    lineNumbers: false

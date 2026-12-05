@@ -15,8 +15,7 @@ This package is two things:
   npx -y bytepeel mcp          # MCP server on stdio, for agents
   ```
 
-  See the [main README](https://github.com/Pinta365/bytepeel#readme) for the
-  CLI and the MCP tools.
+  See the [docs](https://bytepeel.pinta.land/) for the CLI and the MCP tools.
 - **A JavaScript library**, documented below. (The JSR package is the
   library only.)
 
@@ -69,8 +68,8 @@ new TextDecoder().decode(out);                  // "08 96 01 18 2a"
   permissions). Pass the bytes, a URL, a `Response`, or a compiled
   `WebAssembly.Module` to load it yourself.
 
-The JSON schema, paths and edit rules are in
-[docs/DESIGN.md](https://github.com/pinta365/bytepeel/blob/main/docs/DESIGN.md).
+Documentation: <https://bytepeel.pinta.land/guide/javascript/>. The JSON schema, paths and
+edit rules are in the [reference](https://bytepeel.pinta.land/reference/).
 
 ## Building
 

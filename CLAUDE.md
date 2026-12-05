@@ -15,8 +15,11 @@ Cargo workspace:
 
 ## Rules
 
-- The JSON output schema in `docs/DESIGN.md` is the public contract. Update the
-  doc in the same change as the code.
+- The JSON output schema, paths, editing rules, heuristics and error codes in
+  `docs/content/02-reference/` are the public contract. Update the docs in the
+  same change as the code. `docs/` is a [tryck](https://github.com/Pinta365/tryck)
+  site (bytepeel.pinta.land); check it with
+  `cd docs && go run github.com/Pinta365/tryck/cmd/tryck@v0.12.0 build --strict`.
 - Output must stay deterministic and valid JSON. `json_is_valid_and_deterministic`
   in `tests/corpus.rs` checks this. Add new sample inputs to it.
 - Every heuristic or threshold change needs a corpus test for the case that

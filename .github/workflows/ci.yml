@@ -54,3 +54,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo test --workspace
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Build the docs site (broken links and anchors fail)
+        working-directory: docs
+        run: go run github.com/Pinta365/tryck/cmd/tryck@v0.12.0 build --strict

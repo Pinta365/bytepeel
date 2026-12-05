@@ -129,7 +129,7 @@ pub fn innermost<'a>(root: &'a Node, input: &'a [u8]) -> &'a [u8] {
     edit::innermost_buf(root, input)
 }
 
-/// Serialize a node tree as compact JSON. See `docs/DESIGN.md` for the schema.
+/// Serialize a node tree as compact JSON. See <https://bytepeel.pinta.land/reference/json-schema/> for the schema.
 pub fn to_json(node: &Node) -> String {
     json::node_to_json(node)
 }

@@ -9,7 +9,7 @@
     "url": "git+https://github.com/pinta365/bytepeel.git",
     "directory": "npm"
   },
-  "homepage": "https://github.com/pinta365/bytepeel#readme",
+  "homepage": "https://bytepeel.pinta.land/",
   "bugs": "https://github.com/pinta365/bytepeel/issues",
   "type": "module",
   "main": "./index.js",

@@ -2,7 +2,7 @@ use std::fmt;
 
 /// A machine-readable diagnostic: used both for hard errors and node warnings.
 ///
-/// `code` is a stable SCREAMING_SNAKE identifier (see `docs/DESIGN.md`);
+/// `code` is a stable SCREAMING_SNAKE identifier (see `docs/content/02-reference/06-errors.md`);
 /// `offset` is a byte offset into the buffer being decoded, when known.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Diag {

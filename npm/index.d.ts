@@ -23,7 +23,7 @@ export type Edit =
   | { add: string; value: Value }
   | { del: string };
 
-/** The decoded tree. See docs/DESIGN.md for the full schema. */
+/** The decoded tree. See https://bytepeel.pinta.land/reference/json-schema/ for the full schema. */
 export type Node = { codec: string; range: [number, number]; confidence: number; [key: string]: unknown };
 
 export interface Bytepeel {

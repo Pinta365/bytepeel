@@ -3,6 +3,8 @@
 Peel layers of encoding off binary data. Built so that AI coding agents can
 call it instead of writing throwaway decoding scripts.
 
+**Documentation: <https://bytepeel.pinta.land/>**
+
 ```console
 $ printf 'ChRTR1ZzYkc4c0lIZHZjbXhrSVNFPRAq' | bytepeel --format tree
 base64(std,padded) [0..32] conf=0.85 -> 24 bytes
@@ -139,7 +141,7 @@ $ echo "$TOKEN" | bytepeel --get payload.sub --format raw   # a JWT claim
 $ bytepeel --format raw < blob.b64 > out.txt   # all of base64 -> gzip -> text
 ```
 
-See [docs/DESIGN.md](docs/DESIGN.md) for the full JSON schema, paths,
+See the [reference](https://bytepeel.pinta.land/reference/) for the full JSON schema, paths,
 heuristics and error codes.
 
 ## MCP server

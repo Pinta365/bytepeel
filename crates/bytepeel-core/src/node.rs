@@ -217,7 +217,7 @@ pub enum AltKind {
     PackedFixed64(Vec<u64>),
     Bytes {
         /// Set when the raw bytes are themselves another format (compressed,
-        /// DER, CBOR/MessagePack); see `docs/DESIGN.md` for the threshold.
+        /// DER, CBOR/MessagePack); see `docs/content/02-reference/05-heuristics.md` for the threshold.
         decoded: Option<Box<Node>>,
     },
     Empty,

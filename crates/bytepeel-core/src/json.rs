@@ -1,4 +1,4 @@
-//! Compact JSON output. Schema documented in docs/DESIGN.md.
+//! Compact JSON output. Schema documented in docs/content/02-reference/02-json-schema.md.
 //!
 //! 64-bit integers are emitted as decimal strings so that consumers using
 //! IEEE doubles (JavaScript, jq) never silently lose precision.
