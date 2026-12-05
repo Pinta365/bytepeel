@@ -121,7 +121,7 @@ fn tools_list() -> String {
          often wrong. \
          Ambiguous protobuf LEN fields list ranked alternatives (message, string, bytes, packed); \
          64-bit integers are JSON strings. Long text and bytes are previewed (\"truncated\":true); \
-         use get with format raw for a full payload. {PATHS}"
+         use get with format raw for a full payload (text stays text). {PATHS}"
     );
     let set_desc = format!(
         "Change, add or remove values and get the data back in its original encoding (hex spacing, \
@@ -133,7 +133,7 @@ fn tools_list() -> String {
     format!(
         r#"{{"tools":[{{"name":"peel","title":"Decode data","description":{},"inputSchema":{{"type":"object","properties":{{{COMMON_PROPS},
 "get":{{"type":"string","description":"Select one item by path and return only it."}},
-"format":{{"type":"string","enum":["json","tree","raw"],"description":"json (default); tree: a compact indented outline; raw: the selected item's payload bytes as lowercase hex (needs get)."}}}},"additionalProperties":false}},"annotations":{{"readOnlyHint":true,"openWorldHint":false}}}},
+"format":{{"type":"string","enum":["json","tree","raw"],"description":"json (default); tree: a compact indented outline; raw: the selected item's whole payload (needs get) as {{\"encoding\":\"text\",\"data\":...}} when it is printable UTF-8, else {{\"encoding\":\"hex\",\"data\":...}}."}}}},"additionalProperties":false}},"annotations":{{"readOnlyHint":true,"openWorldHint":false}}}},
 {{"name":"set","title":"Edit and re-encode data","description":{},"inputSchema":{{"type":"object","properties":{{{COMMON_PROPS},
 "edits":{{"type":"array","minItems":1,"description":"Edits, applied in order.","items":{{"type":"object","properties":{{"op":{{"type":"string","enum":["set","add","del"],"description":"set (default) changes the item at path; add inserts: protobuf PARENT.N appends field N, a new map key, an array index (inserted before it), a DER index (value = one whole element as hex:/b64:); del removes it."}},"path":{{"type":"string"}},"value":{{"type":"string","description":"The new value (not for del), in bytepeel's value syntax: \"42\" or \"-2\" for integers, \"1.5\" or \"float:NaN\" for floats, \"true\"/\"false\", \"null\", \"\\\"text\\\"\" or \"str:text\" for text, \"hex:0a0b\" or \"b64:CgM=\" for bytes, \"sint:-2\" for zigzag. Protobuf fields keep their wire type; DER elements their tag."}}}},"required":["path"],"additionalProperties":false}}}}}},"required":["edits"],"additionalProperties":false}},"annotations":{{"readOnlyHint":false,"openWorldHint":false}}}}]}}"#,
         esc(&peel_desc),
@@ -292,8 +292,8 @@ fn tool_peel(args: &J) -> Result<String, Diag> {
                 "tree" => p.to_tree(),
                 _ => {
                     let b = p.payload()?;
-                    // Raw bytes go to a file as they are; inline they are hex.
-                    return deliver(args, &b, || hex(&b));
+                    // Raw bytes go to a file as they are; inline, text or hex.
+                    return deliver(args, &b, || encoded(&b));
                 }
             }
         }
@@ -322,10 +322,21 @@ fn tool_set(args: &J) -> Result<String, Diag> {
     for op in &ops {
         data = core::edit(&data, &opts, op)?;
     }
-    deliver(args, &data, || match std::str::from_utf8(&data) {
-        Ok(t) => format!(r#"{{"encoding":"text","data":{}}}"#, esc(t)),
-        Err(_) => format!(r#"{{"encoding":"hex","data":"{}"}}"#, hex(&data)),
-    })
+    deliver(args, &data, || encoded(&data))
+}
+
+/// Bytes for an inline result: printable UTF-8 (no control chars other than
+/// tab, CR, LF) as text, anything else as lowercase hex.
+fn encoded(b: &[u8]) -> String {
+    match std::str::from_utf8(b) {
+        Ok(t)
+            if t.chars()
+                .all(|c| !c.is_control() || matches!(c, '\t' | '\n' | '\r')) =>
+        {
+            format!(r#"{{"encoding":"text","data":{}}}"#, esc(t))
+        }
+        _ => format!(r#"{{"encoding":"hex","data":"{}"}}"#, hex(b)),
+    }
 }
 
 fn edit_op(e: &J) -> Result<core::Op, Diag> {

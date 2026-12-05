@@ -469,13 +469,13 @@ dependencies; requests are read by a strict JSON parser in the CLI crate.
 
 | Tool | Arguments | Result text |
 |---|---|---|
-| `peel` | `input` (text) or `file` (path); `get`; `format`: `json` (default), `tree`, or `raw` (needs `get`; the payload as lowercase hex) | the CLI's output for the same options |
-| `set` | `input` or `file`; `edits`: `[{op, path, value}]`, applied in order. `op` is `set` (default), `add` or `del`. `value` is a string in the CLI value syntax (`"42"`, `"true"`, `"null"`, `"\\"text\\""`, `"str:text"`, `"hex:0a0b"`, `"sint:-2"`; a JSON number, `true`/`false` or `null` is also accepted); `del` takes none | `{"encoding":"text","data":..}` when the output is UTF-8, else `{"encoding":"hex","data":..}` |
+| `peel` | `input` (text) or `file` (path); `get`; `format`: `json` (default), `tree`, or `raw` (needs `get`) | the CLI's output for the same options; for `raw`, the whole payload as `{"encoding":"text","data":..}` when it is printable UTF-8, else `{"encoding":"hex","data":..}` (lowercase hex) |
+| `set` | `input` or `file`; `edits`: `[{op, path, value}]`, applied in order. `op` is `set` (default), `add` or `del`. `value` is a string in the CLI value syntax (`"42"`, `"true"`, `"null"`, `"\\"text\\""`, `"str:text"`, `"hex:0a0b"`, `"sint:-2"`; a JSON number, `true`/`false` or `null` is also accepted); `del` takes none | the same `encoding`/`data` object as `raw` |
 
 Both tools also take the CLI options `in`, `as`, `depth`, `alts` and
 `max_items`, and `output_file` (with `overwrite`). With `output_file` the
 result (raw bytes for `format: raw` and for `set`) is written to that path
-and the text is `{"written":PATH,"bytes":N}`. An existing file is replaced
+and the text is `{"written":PATH,"bytes":N}`. "Printable" means valid UTF-8 with no control characters other than tab, CR and LF, the rule used for text layers; anything else, such as a binary protobuf that happens to be valid UTF-8, comes back as hex. An existing file is replaced
 only with `overwrite: true`; otherwise the call fails with `IO`.
 
 A failed call is a tool result with `isError: true` whose text is the error

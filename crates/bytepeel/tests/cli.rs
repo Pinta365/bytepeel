@@ -298,3 +298,54 @@ fn mcp_server_session() {
     assert!(lines[9].contains(r#""id":null,"error":{"code":-32700"#));
     std::fs::remove_dir_all(&dir).unwrap();
 }
+
+#[test]
+fn mcp_raw_payload_is_text_or_hex() {
+    let bin = std::env::temp_dir().join(format!("bytepeel-mcp-raw-{}.bin", std::process::id()));
+    std::fs::write(&bin, [0x08, 0x96, 0x01]).unwrap();
+    let bin_path = bin.to_str().unwrap().replace('\\', "\\\\");
+    let call = |id: u32, args: &str| {
+        format!(
+            r#"{{"jsonrpc":"2.0","id":{id},"method":"tools/call","params":{{"name":"peel","arguments":{args}}}}}"#
+        )
+    };
+    let session = [
+        // Field 2 holds "hi\n" (printable text), field 1 holds 01 02 (not).
+        call(
+            1,
+            r#"{"input":"0a020102120368690a","get":"2","format":"raw"}"#,
+        ),
+        call(
+            2,
+            r#"{"input":"0a020102120368690a","get":"1","format":"raw"}"#,
+        ),
+        // Binary set output 08 01 is valid UTF-8 but has control chars: hex.
+        call(
+            3,
+            &format!(r#"{{"file":"{bin_path}","edits":[{{"path":"1","value":1}}]}}"#),
+        )
+        .replace("\"peel\"", "\"set\""),
+    ]
+    .join("\n");
+    let (code, out, err) = run(&["mcp"], session.as_bytes());
+    assert_eq!(code, 0, "{err}");
+    let out = String::from_utf8(out).unwrap();
+    let lines: Vec<&str> = out.lines().collect();
+    assert_eq!(lines.len(), 3, "{out}");
+    assert!(
+        lines[0].contains(r#"{\"encoding\":\"text\",\"data\":\"hi\\n\"}"#),
+        "{}",
+        lines[0]
+    );
+    assert!(
+        lines[1].contains(r#"{\"encoding\":\"hex\",\"data\":\"0102\"}"#),
+        "{}",
+        lines[1]
+    );
+    assert!(
+        lines[2].contains(r#"{\"encoding\":\"hex\",\"data\":\"0801\"}"#),
+        "{}",
+        lines[2]
+    );
+    std::fs::remove_file(&bin).unwrap();
+}

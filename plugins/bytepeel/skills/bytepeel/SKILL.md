@@ -33,7 +33,7 @@ mark the result as unverified.
 | Overview | `peel {input, format:"tree"}` | `echo "$DATA" \| bytepeel --format tree` |
 | Full detail (ranges, alts) | `peel {input}` | `bytepeel FILE` |
 | One item | `peel {input, get:"3.1"}` | `bytepeel FILE --get 3.1` |
-| A payload's exact bytes | `peel {file, get, format:"raw"}` (hex) | `bytepeel FILE --get 3.1 --format raw` |
+| A payload's exact bytes | `peel {file, get, format:"raw"}` (text, or hex if binary) | `bytepeel FILE --get 3.1 --format raw` |
 | Edit | `set {input, edits:[{op,path,value}]}` | `bytepeel set 3.1=42 FILE` |
 
 - Pass binary data as a **file** (`file` / `FILE`), never pasted. Text data

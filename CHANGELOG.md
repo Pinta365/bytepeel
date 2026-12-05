@@ -4,6 +4,15 @@ All notable changes are listed here. The project follows
 [Semantic Versioning](https://semver.org/); the public contract is the JSON
 schema, paths and error codes in [docs/DESIGN.md](docs/DESIGN.md).
 
+## Unreleased
+
+- MCP: `peel` with `format: raw` returns `{"encoding":"text","data":..}` when
+  the payload is printable UTF-8, and `{"encoding":"hex","data":..}`
+  otherwise. Before, it was always bare lowercase hex, so an agent had to read
+  text such as decoded JSON out of hex by eye. `set` uses the same rule, so a
+  binary result that happens to be valid UTF-8 (a protobuf like `08 01`)
+  now comes back as hex rather than as text with control characters.
+
 ## 0.1.3 (2026-12-05)
 
 - The MCP server's instructions, the `peel` tool description and the agent
