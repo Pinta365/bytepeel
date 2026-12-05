@@ -4,12 +4,15 @@ All notable changes are listed here. The project follows
 [Semantic Versioning](https://semver.org/); the public contract is the JSON
 schema, paths and error codes in [docs/DESIGN.md](docs/DESIGN.md).
 
-## Unreleased
+## 0.1.3 (2026-12-05)
 
 - The MCP server's instructions, the `peel` tool description and the agent
   skill now tell agents to call bytepeel even for a few bytes whose format
   and field types are given. In the plugin's eval suite, agents had skipped
   the tool on such inputs and read them by eye in 30-40% of runs.
+- `npx bytepeel` works on Windows x64: the `bytepeel-win32-x64` package,
+  held back by npm's name filter until 2026-12-05, is published again with
+  every release.
 
 ## 0.1.2 (2026-11-16)
 
