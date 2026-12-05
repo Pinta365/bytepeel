@@ -19,9 +19,12 @@ const VERSIONS: &[&str] = &["2025-06-18", "2025-11-25", "2025-03-26", "2024-11-0
 
 const INSTRUCTIONS: &str = "bytepeel decodes encoded and binary data byte-exactly: hex, base64, \
 PEM, JWTs, xxd/hexdump dumps, gzip/zlib/zstd, DER/ASN.1 (X.509), CBOR, MessagePack and \
-schemaless protobuf, nested in any order. Use `peel` instead of decoding bytes by reading them \
-or writing a one-off script, and `set` to change a value and get the data back in its original \
-encoding. Ambiguous data is reported as ranked alternatives, never silently resolved.";
+schemaless protobuf, nested in any order. Before you state what such data contains, call `peel`, \
+however short the data and even when the format and field types are given: varints, zigzag, \
+little-endian integers, IEEE floats and base64 are where reading bytes by eye goes wrong, and a \
+one-off script has the same traps. To change a value, call `set`, which re-encodes every layer in \
+its original style; don't re-encode by hand. Ambiguous data is reported as ranked alternatives, \
+never silently resolved.";
 
 /// Serve until stdin closes.
 pub(crate) fn serve() -> io::Result<()> {
@@ -113,6 +116,9 @@ fn tools_list() -> String {
     let peel_desc = format!(
         "Decode data byte-exactly through every layer (hex, base64, PEM, JWT, dumps, gzip/zlib/zstd, \
          DER/ASN.1, CBOR, MessagePack, schemaless protobuf) and return a JSON tree with byte ranges. \
+         Call it before answering any question about what encoded or binary data contains, even a \
+         few bytes whose format and field types you were told: values read off hex by eye are \
+         often wrong. \
          Ambiguous protobuf LEN fields list ranked alternatives (message, string, bytes, packed); \
          64-bit integers are JSON strings. Long text and bytes are previewed (\"truncated\":true); \
          use get with format raw for a full payload. {PATHS}"
