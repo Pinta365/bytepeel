@@ -320,6 +320,10 @@ A `range` points into the buffer the node or field was parsed from:
 - Text layers are descended automatically. `--format raw` writes the payload:
   a field's bytes, or a primitive element's content (a BIT STRING without its
   unused-bits byte).
+- `--format raw` without `--get` writes the innermost layer's whole bytes:
+  the decoded bytes of the last text or compression layer (hex, base64, PEM,
+  dump, gzip, zlib, zstd), or the input itself when there is no such layer.
+  So base64 → gzip → text writes the full text, past the 1024-char preview.
 - **Paths cross formats.** When the next segment cannot descend in the
   current format but the item holds a decoded node, the rest of the path
   continues in that node's format: a protobuf string or bytes alt's
@@ -469,7 +473,7 @@ dependencies; requests are read by a strict JSON parser in the CLI crate.
 
 | Tool | Arguments | Result text |
 |---|---|---|
-| `peel` | `input` (text) or `file` (path); `get`; `format`: `json` (default), `tree`, or `raw` (needs `get`) | the CLI's output for the same options; for `raw`, the whole payload as `{"encoding":"text","data":..}` when it is printable UTF-8, else `{"encoding":"hex","data":..}` (lowercase hex) |
+| `peel` | `input` (text) or `file` (path); `get`; `format`: `json` (default), `tree`, or `raw` (with `get`, that item's payload; without, the innermost layer's bytes, as in the CLI) | the CLI's output for the same options; for `raw`, the whole payload as `{"encoding":"text","data":..}` when it is printable UTF-8, else `{"encoding":"hex","data":..}` (lowercase hex) |
 | `set` | `input` or `file`; `edits`: `[{op, path, value}]`, applied in order. `op` is `set` (default), `add` or `del`. `value` is a string in the CLI value syntax (`"42"`, `"true"`, `"null"`, `"\\"text\\""`, `"str:text"`, `"hex:0a0b"`, `"sint:-2"`; a JSON number, `true`/`false` or `null` is also accepted); `del` takes none | the same `encoding`/`data` object as `raw` |
 
 Both tools also take the CLI options `in`, `as`, `depth`, `alts` and

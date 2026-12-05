@@ -36,7 +36,9 @@ OPTIONS:
                                    or a value in decoded JSON text (e.g. users.37.id).
                                    Paths cross formats: 2.0.0.5 is the subject of a certificate
                                    in protobuf field 2
-    --format <json|tree|raw>       Output format (default: json; raw needs --get)
+    --format <json|tree|raw>       Output format (default: json). raw writes the --get item's
+                                   payload, or without --get the innermost layer's whole bytes
+                                   (e.g. the full text inside base64 -> gzip)
     -h, --help                     Print help
     -V, --version                  Print version
 
@@ -235,9 +237,6 @@ fn parse_args(argv: Vec<String>) -> Result<Cmd, Diag> {
             ));
         }
     }
-    if args.format == Format::Raw && args.get.is_none() {
-        return Err(usage("--format raw requires --get <PATH>"));
-    }
     Ok(Cmd::Run(args))
 }
 
@@ -330,7 +329,7 @@ fn main() -> ExitCode {
         None => match args.format {
             Format::Json => writeln!(out, "{}", core::to_json(&node)),
             Format::Tree => write!(out, "{}", core::to_tree(&node)),
-            Format::Raw => unreachable!("rejected in parse_args"),
+            Format::Raw => out.write_all(core::innermost(&node, &input)),
         },
     };
     match res.and_then(|()| out.flush()) {

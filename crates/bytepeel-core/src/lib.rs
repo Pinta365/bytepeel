@@ -120,6 +120,15 @@ pub fn peel(input: &[u8], opts: &Options) -> Result<Node, Diag> {
     detect::peel(input, opts)
 }
 
+/// The bytes the innermost item was decoded from: the decoded bytes of the
+/// last text or compression layer (hex, base64, PEM, dump, gzip, zlib, zstd),
+/// or `input` itself when `root` is not a layer. `root` must be
+/// `peel(input, ..)`'s result. This is the whole payload, never a preview:
+/// base64 → gzip → text gives the full text.
+pub fn innermost<'a>(root: &'a Node, input: &'a [u8]) -> &'a [u8] {
+    edit::innermost_buf(root, input)
+}
+
 /// Serialize a node tree as compact JSON. See `docs/DESIGN.md` for the schema.
 pub fn to_json(node: &Node) -> String {
     json::node_to_json(node)

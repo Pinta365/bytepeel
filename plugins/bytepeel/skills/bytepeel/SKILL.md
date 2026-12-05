@@ -34,6 +34,7 @@ mark the result as unverified.
 | Full detail (ranges, alts) | `peel {input}` | `bytepeel FILE` |
 | One item | `peel {input, get:"3.1"}` | `bytepeel FILE --get 3.1` |
 | A payload's exact bytes | `peel {file, get, format:"raw"}` (text, or hex if binary) | `bytepeel FILE --get 3.1 --format raw` |
+| All of the decoded data | `peel {input, format:"raw"}` | `bytepeel FILE --format raw` |
 | Edit | `set {input, edits:[{op,path,value}]}` | `bytepeel set 3.1=42 FILE` |
 
 - Pass binary data as a **file** (`file` / `FILE`), never pasted. Text data
@@ -41,8 +42,10 @@ mark the result as unverified.
 - Start with `tree` to see the structure, then `--get` the part you need.
   The JSON output is complete but longer.
 - Long text and bytes are previewed (`"truncated":true`). Use `--get PATH
-  --format raw` for the whole value. If the text is JSON, `--get` its keys
-  directly (`users.37.id`): the path reads the whole text, not the preview.
+  --format raw` for the whole value, or `--format raw` without `--get` for
+  the whole innermost layer (base64 → gzip → text gives all the text). If the
+  text is JSON, `--get` its keys directly (`users.37.id`): the path reads the
+  whole text, not the preview.
 
 ## Reading the output
 

@@ -12,6 +12,10 @@ schema, paths and error codes in [docs/DESIGN.md](docs/DESIGN.md).
   text such as decoded JSON out of hex by eye. `set` uses the same rule, so a
   binary result that happens to be valid UTF-8 (a protobuf like `08 01`)
   now comes back as hex rather than as text with control characters.
+- `--format raw` (and MCP `format: raw`) without `--get` writes the innermost
+  layer's whole bytes: base64 → gzip → text gives the full text, past the
+  1024-char preview. Before, it was a usage error, and plain text that isn't
+  JSON had no path to its full content.
 
 ## 0.1.3 (2026-12-05)
 

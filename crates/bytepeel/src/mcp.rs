@@ -133,7 +133,7 @@ fn tools_list() -> String {
     format!(
         r#"{{"tools":[{{"name":"peel","title":"Decode data","description":{},"inputSchema":{{"type":"object","properties":{{{COMMON_PROPS},
 "get":{{"type":"string","description":"Select one item by path and return only it."}},
-"format":{{"type":"string","enum":["json","tree","raw"],"description":"json (default); tree: a compact indented outline; raw: the selected item's whole payload (needs get) as {{\"encoding\":\"text\",\"data\":...}} when it is printable UTF-8, else {{\"encoding\":\"hex\",\"data\":...}}."}}}},"additionalProperties":false}},"annotations":{{"readOnlyHint":true,"openWorldHint":false}}}},
+"format":{{"type":"string","enum":["json","tree","raw"],"description":"json (default); tree: a compact indented outline; raw: the whole payload of the item selected by get, or without get of the innermost layer (base64 → gzip → text gives the full text), as {{\"encoding\":\"text\",\"data\":...}} when it is printable UTF-8, else {{\"encoding\":\"hex\",\"data\":...}}."}}}},"additionalProperties":false}},"annotations":{{"readOnlyHint":true,"openWorldHint":false}}}},
 {{"name":"set","title":"Edit and re-encode data","description":{},"inputSchema":{{"type":"object","properties":{{{COMMON_PROPS},
 "edits":{{"type":"array","minItems":1,"description":"Edits, applied in order.","items":{{"type":"object","properties":{{"op":{{"type":"string","enum":["set","add","del"],"description":"set (default) changes the item at path; add inserts: protobuf PARENT.N appends field N, a new map key, an array index (inserted before it), a DER index (value = one whole element as hex:/b64:); del removes it."}},"path":{{"type":"string"}},"value":{{"type":"string","description":"The new value (not for del), in bytepeel's value syntax: \"42\" or \"-2\" for integers, \"1.5\" or \"float:NaN\" for floats, \"true\"/\"false\", \"null\", \"\\\"text\\\"\" or \"str:text\" for text, \"hex:0a0b\" or \"b64:CgM=\" for bytes, \"sint:-2\" for zigzag. Protobuf fields keep their wire type; DER elements their tag."}}}},"required":["path"],"additionalProperties":false}}}}}},"required":["edits"],"additionalProperties":false}},"annotations":{{"readOnlyHint":false,"openWorldHint":false}}}}]}}"#,
         esc(&peel_desc),
@@ -300,7 +300,10 @@ fn tool_peel(args: &J) -> Result<String, Diag> {
         None => match format {
             "json" => core::to_json(&node),
             "tree" => core::to_tree(&node),
-            _ => return Err(usage("format raw needs get (a path)")),
+            _ => {
+                let b = core::innermost(&node, &data);
+                return deliver(args, b, || encoded(b));
+            }
         },
     };
     deliver(args, out.as_bytes(), || out.clone())

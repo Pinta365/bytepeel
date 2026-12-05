@@ -56,9 +56,45 @@ fn usage_error_is_json_exit_2() {
     let (code, _, err) = run(&["--bogus"], b"");
     assert_eq!(code, 2);
     assert!(err.contains(r#""code":"USAGE""#), "{err}");
-    let (code, _, err) = run(&["--format", "raw"], b"00");
+    let (code, _, err) = run(&["--format", "bogus"], b"00");
     assert_eq!(code, 2);
-    assert!(err.contains("requires --get"), "{err}");
+    assert!(err.contains("expected json|tree|raw"), "{err}");
+}
+
+#[test]
+fn raw_without_get_writes_the_innermost_layer() {
+    // base64 -> text: the whole decoded text, not the 1024-char preview.
+    let text = "x".repeat(3000);
+    let b64 = core_b64(text.as_bytes());
+    let (code, out, err) = run(&["--format", "raw"], b64.as_bytes());
+    assert_eq!(code, 0, "{err}");
+    assert_eq!(out, text.as_bytes());
+    // hex -> protobuf: the decoded bytes.
+    let (code, out, err) = run(&["--format", "raw"], b"1a03089601");
+    assert_eq!(code, 0, "{err}");
+    assert_eq!(out, [0x1a, 0x03, 0x08, 0x96, 0x01]);
+    // No layer at all: the input itself.
+    let (code, out, err) = run(&["--in", "raw", "--format", "raw"], &[0x08, 0x96, 0x01]);
+    assert_eq!(code, 0, "{err}");
+    assert_eq!(out, [0x08, 0x96, 0x01]);
+}
+
+fn core_b64(b: &[u8]) -> String {
+    const A: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut s = String::new();
+    for c in b.chunks(3) {
+        let n = (c[0] as u32) << 16
+            | (*c.get(1).unwrap_or(&0) as u32) << 8
+            | *c.get(2).unwrap_or(&0) as u32;
+        for i in 0..4 {
+            s.push(if i <= c.len() {
+                A[(n >> (18 - 6 * i)) as usize & 63] as char
+            } else {
+                '='
+            });
+        }
+    }
+    s
 }
 
 #[test]
@@ -325,13 +361,15 @@ fn mcp_raw_payload_is_text_or_hex() {
             &format!(r#"{{"file":"{bin_path}","edits":[{{"path":"1","value":1}}]}}"#),
         )
         .replace("\"peel\"", "\"set\""),
+        // Without get: the innermost layer's bytes (base64 "hi\n" -> text).
+        call(4, r#"{"input":"aGkK","in":"base64","format":"raw"}"#),
     ]
     .join("\n");
     let (code, out, err) = run(&["mcp"], session.as_bytes());
     assert_eq!(code, 0, "{err}");
     let out = String::from_utf8(out).unwrap();
     let lines: Vec<&str> = out.lines().collect();
-    assert_eq!(lines.len(), 3, "{out}");
+    assert_eq!(lines.len(), 4, "{out}");
     assert!(
         lines[0].contains(r#"{\"encoding\":\"text\",\"data\":\"hi\\n\"}"#),
         "{}",
@@ -346,6 +384,11 @@ fn mcp_raw_payload_is_text_or_hex() {
         lines[2].contains(r#"{\"encoding\":\"hex\",\"data\":\"0801\"}"#),
         "{}",
         lines[2]
+    );
+    assert!(
+        lines[3].contains(r#"{\"encoding\":\"text\",\"data\":\"hi\\n\"}"#),
+        "{}",
+        lines[3]
     );
     std::fs::remove_file(&bin).unwrap();
 }

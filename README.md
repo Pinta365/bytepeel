@@ -135,6 +135,8 @@ b
 
 $ echo "$TOKEN" | bytepeel --get payload.sub --format raw   # a JWT claim
 1234567890
+
+$ bytepeel --format raw < blob.b64 > out.txt   # all of base64 -> gzip -> text
 ```
 
 See [docs/DESIGN.md](docs/DESIGN.md) for the full JSON schema, paths,
@@ -162,7 +164,8 @@ It's listed in the [MCP Registry](https://registry.modelcontextprotocol.io) as
 It offers two tools:
 
 - **`peel`** decodes `input` (text) or `file` (a path), with optional `get`,
-  `format` (`json`, `tree`, or `raw`, which returns the payload as hex) and
+  `format` (`json`, `tree`, or `raw`, which returns the whole payload as text,
+  or as hex when it is binary) and
   the CLI's options (`in`, `as`, `depth`, `alts`, `max_items`).
 - **`set`** applies `edits` (`[{"op":"set","path":"3.1","value":"300"}]`; `op`
   can also be `add` or `del`) and returns the re-encoded data. Text comes back

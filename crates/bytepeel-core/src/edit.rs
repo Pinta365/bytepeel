@@ -676,7 +676,7 @@ fn header_splice(codec: &Codec, buf: &[u8], c: &Value, n: usize) -> Option<([usi
 }
 
 /// The decoded buffer of the innermost layer (what value ranges index).
-fn innermost_buf<'a>(node: &'a Node, buf: &'a [u8]) -> &'a [u8] {
+pub(crate) fn innermost_buf<'a>(node: &'a Node, buf: &'a [u8]) -> &'a [u8] {
     match &node.detail {
         Detail::Layer { decoded, child } => innermost_buf(child, decoded),
         _ => buf,
